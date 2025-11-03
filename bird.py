@@ -1,3 +1,5 @@
+import random
+
 from pico2d import load_image, get_time, load_font
 
 import game_world
@@ -23,6 +25,9 @@ class Fly:
     def do(self):
         self.Bird.frame = (self.Bird.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 14
         self.Bird.x += self.Bird.dir * FLY_SPEED_PPS * game_framework.frame_time
+        if self.Bird.x < 0 + self.Bird.image.w * 0.1 / 2 or 1600 - self.Bird.image.w * 0.1 / 2 < self.Bird.x:
+            self.Bird.dir = self.Bird.face_dir = self.Bird.face_dir * -1
+
 
     def draw(self):
         if self.Bird.face_dir == 1: # right
@@ -34,10 +39,12 @@ class Fly:
 class Bird:
     image = None
     def __init__(self):
-        self.x, self.y = 400, 300
+        self.x, self.y = random.randint(100, 1500), 300
         self.frame = 0
-        self.face_dir = 1
-        self.dir = 0
+        self.face_dir = random.randint(0, 1)
+        if self.face_dir is 0:
+            self.face_dir = -1
+        self.dir = self.face_dir
         if Bird.image is None:
             self.image = load_image('bird_animation.png')
 
