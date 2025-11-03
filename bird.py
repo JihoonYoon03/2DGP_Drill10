@@ -4,7 +4,7 @@ import game_world
 import game_framework
 from state_machine import StateMachine
 
-RUN_SPEED_PPS = 667 # 20m/s * (1 / 0.03) = 667(소수점 반올림)
+FLY_SPEED_PPS = 667 # 20m/s * (1 / 0.03) = 667(소수점 반올림)
 
 TIME_PER_ACTION = 0.5
 ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
@@ -21,23 +21,25 @@ class Fly:
         pass
 
     def do(self):
-        self.Bird.frame = (self.Bird.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 8
-        self.Bird.x += self.Bird.dir * RUN_SPEED_PPS * game_framework.frame_time
+        self.Bird.frame = (self.Bird.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 14
+        self.Bird.x += self.Bird.dir * FLY_SPEED_PPS * game_framework.frame_time
 
     def draw(self):
         if self.Bird.face_dir == 1: # right
-            self.Bird.image.clip_draw(int(self.Bird.frame) * 100, 100, 100, 100, self.Bird.x, self.Bird.y)
+            self.Bird.image.clip_draw(int(self.Bird.frame * 183), int(506 - (self.Bird.frame + 1) * 168), 183, 168, self.Bird.x, self.Bird.y)
         else: # face_dir == -1: # left
-            self.Bird.image.clip_draw(int(self.Bird.frame) * 100, 0, 100, 100, self.Bird.x, self.Bird.y)
+            self.Bird.image.clip_draw(int(self.Bird.frame * 100), int(506 - (self.Bird.frame + 1)) * 168, 183, 168, 0, 'h', self.Bird.x, self.Bird.y)
 
 
 class Bird:
+    image = None
     def __init__(self):
-        self.x, self.y = 400, 500
+        self.x, self.y = 400, 300
         self.frame = 0
         self.face_dir = 1
         self.dir = 0
-        self.image = load_image('bird_animation.png')
+        if Bird.image is None:
+            self.image = load_image('bird_animation.png')
 
         self.FLY = Fly(self)
         self.state_machine = StateMachine(self.FLY, {})
