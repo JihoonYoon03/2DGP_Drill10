@@ -29,7 +29,6 @@ class Fly:
             self.Bird.x -= self.Bird.dir * FLY_SPEED_PPS * game_framework.frame_time
             self.Bird.dir = self.Bird.face_dir = self.Bird.face_dir * -1
 
-
     def draw(self):
         if self.Bird.face_dir == 1: # right
             self.Bird.image.clip_composite_draw(int(self.Bird.frame) % 5 * 181, 338 - int(self.Bird.frame) // 5 * 170, 181, 170, 0, '', self.Bird.x, self.Bird.y, self.Bird.image.w * 0.1, self.Bird.image.h * 0.1)
