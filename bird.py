@@ -8,7 +8,7 @@ from state_machine import StateMachine
 
 FLY_SPEED_PPS = 667 # 20m/s * (1 / 0.03) = 667(소수점 반올림)
 
-TIME_PER_ACTION = 0.25
+TIME_PER_ACTION = 1 / 14
 ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
 FRAMES_PER_ACTION = 14
 
@@ -26,6 +26,7 @@ class Fly:
         self.Bird.frame = (self.Bird.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 14
         self.Bird.x += self.Bird.dir * FLY_SPEED_PPS * game_framework.frame_time
         if self.Bird.x < 0 + self.Bird.image.w * 0.1 / 2 or 1600 - self.Bird.image.w * 0.1 / 2 < self.Bird.x:
+            self.Bird.x -= self.Bird.dir * FLY_SPEED_PPS * game_framework.frame_time
             self.Bird.dir = self.Bird.face_dir = self.Bird.face_dir * -1
 
 
