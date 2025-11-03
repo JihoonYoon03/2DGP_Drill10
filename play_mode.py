@@ -33,11 +33,14 @@ def init():
     boy = Boy()
     game_world.add_object(boy, 1)
 
-    birds = [Bird() for i in range(10)]
-    game_world.add_objects(birds, 1)
+    # birds = [Bird() for i in range(10)]
+    birds = Bird()
+    # game_world.add_objects(birds, 1)
+    game_world.add_object(birds, 1)
 
 def update():
     game_world.update()
+    delay(0.03)
 
 def draw():
     clear_canvas()
