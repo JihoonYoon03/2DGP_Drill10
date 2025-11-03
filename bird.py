@@ -23,13 +23,12 @@ class Fly:
     def do(self):
         self.Bird.frame = (self.Bird.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 14
         self.Bird.x += self.Bird.dir * FLY_SPEED_PPS * game_framework.frame_time
-        print(f'Frame: {self.Bird.frame}')
 
     def draw(self):
         if self.Bird.face_dir == 1: # right
-            self.Bird.image.clip_composite_draw(int(self.Bird.frame) % 5 * 181, 506 - int(self.Bird.frame) // 5 * 168, 181, 168, 0, '', self.Bird.x, self.Bird.y, self.Bird.image.w * 0.1, self.Bird.image.h * 0.1)
+            self.Bird.image.clip_composite_draw(int(self.Bird.frame) % 5 * 181, 338 - int(self.Bird.frame) // 5 * 170, 181, 170, 0, '', self.Bird.x, self.Bird.y, self.Bird.image.w * 0.1, self.Bird.image.h * 0.1)
         else: # face_dir == -1: # left
-            self.Bird.image.clip_composite_draw(int(self.Bird.frame) % 5 * 181, 506 - int(self.Bird.frame) // 5 * 168, 177, 168, 0, 'h', self.Bird.x, self.Bird.y, self.Bird.image.w * 0.1, self.Bird.image.h * 0.1)
+            self.Bird.image.clip_composite_draw(int(self.Bird.frame) % 5 * 181, 338 - int(self.Bird.frame) // 5 * 170, 177, 170, 0, 'h', self.Bird.x, self.Bird.y, self.Bird.image.w * 0.1, self.Bird.image.h * 0.1)
 
 
 class Bird:
