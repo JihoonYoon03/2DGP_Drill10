@@ -6,9 +6,9 @@ from state_machine import StateMachine
 
 FLY_SPEED_PPS = 667 # 20m/s * (1 / 0.03) = 667(소수점 반올림)
 
-TIME_PER_ACTION = 0.5
+TIME_PER_ACTION = 0.25
 ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
-FRAMES_PER_ACTION = 8
+FRAMES_PER_ACTION = 14
 
 class Fly:
     def __init__(self, Bird):
@@ -28,7 +28,7 @@ class Fly:
         if self.Bird.face_dir == 1: # right
             self.Bird.image.clip_composite_draw(int(self.Bird.frame) % 5 * 181, 338 - int(self.Bird.frame) // 5 * 170, 181, 170, 0, '', self.Bird.x, self.Bird.y, self.Bird.image.w * 0.1, self.Bird.image.h * 0.1)
         else: # face_dir == -1: # left
-            self.Bird.image.clip_composite_draw(int(self.Bird.frame) % 5 * 181, 338 - int(self.Bird.frame) // 5 * 170, 177, 170, 0, 'h', self.Bird.x, self.Bird.y, self.Bird.image.w * 0.1, self.Bird.image.h * 0.1)
+            self.Bird.image.clip_composite_draw(int(self.Bird.frame) % 5 * 181, 338 - int(self.Bird.frame) // 5 * 170, 181, 170, 0, 'h', self.Bird.x, self.Bird.y, self.Bird.image.w * 0.1, self.Bird.image.h * 0.1)
 
 
 class Bird:
